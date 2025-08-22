@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artes do Ro</title>
+    <style>
+        /* Importa as fontes do Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;700&display=swap');
+
+        /* Estilos gerais do corpo da página */
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            background-color: #f4f4f4; /* Cor de fundo caso a imagem não carregue */
+        }
+
+        /* Pseudo-elemento para a imagem de fundo com opacidade */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('fundo.jpg'); /* Sua imagem de fundo aqui */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.4;
+            z-index: -1; /* Coloca o fundo atrás de todo o conteúdo */
+        }
+
+        /* Estilização do cabeçalho */
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-bottom: 2px solid #ddd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap; /* Permite que os itens quebrem a linha em telas pequenas */
+        }
+
+        /* Estilo do link do Instagram */
+        .instagram-link {
+            font-size: 1.2em;
+            text-decoration: none;
+            color: yellow;
+            font-weight: bold;
+            /* Efeito de contorno preto na fonte amarela */
+            text-shadow: 
+                -1.5px -1.5px 0 #000,  
+                 1.5px -1.5px 0 #000,
+                -1.5px  1.5px 0 #000,
+                 1.5px  1.5px 0 #000;
+            margin-right: 25px; /* Espaçamento entre o link e o título */
+            transition: transform 0.2s;
+        }
+
+        .instagram-link:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Título principal "Artes do Ro" */
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4em;
+            margin: 0;
+            color: #2c3e50;
+        }
+
+        /* Estilo da galeria de artes */
+        .gallery {
+            display: grid;
+            /* Cria colunas responsivas: no mínimo 250px de largura */
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px; /* Espaçamento entre os cavaletes */
+            padding: 40px;
+            max-width: 1400px;
+            margin: 20px auto;
+        }
+
+        /* Contêiner do cavalete */
+        .easel-container {
+            position: relative;
+            width: 100%;
+            padding-top: 120%; /* Proporção para a altura do cavalete (ajuste se necessário) */
+            background-image: url('cavalete.png'); /* Sua imagem de cavalete aqui */
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Imagem da arte dentro do cavalete */
+        .easel-container img {
+            position: absolute;
+            top: 15%; /* Ajuste a posição vertical da arte no cavalete */
+            max-width: 65%; /* Largura máxima da arte em relação ao cavalete */
+            max-height: 55%; /* Altura máxima da arte em relação ao cavalete */
+            object-fit: contain;
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-radius: 3px;
+        }
+
+        .easel-container img:hover {
+            transform: scale(1.08); /* Efeito de zoom ao passar o mouse */
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Janela modal para a imagem ampliada */
+        .enlarged-view {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            display: none; /* Começa escondido */
+            justify-content: center;
+            align-items: center;
+            opacity: 0; /* Começa invisível para efeito de fade */
+            transition: opacity 0.3s ease;
+        }
+        
+        .enlarged-view.show {
+            display: flex;
+            opacity: 1;
+        }
+        
+        /* Imagem dentro da janela modal */
+        .enlarged-view img {
+            max-width: 90vw; /* 90% da largura da tela */
+            max-height: 90vh; /* 90% da altura da tela */
+            object-fit: contain;
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+        }
+
+        /* Botão de fechar (X) */
+        .enlarged-view .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 45px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .enlarged-view .close:hover {
+            color: #bbb;
+        }
+        
+        /* Media query para telas menores (celulares) */
+        @media (max-width: 600px) {
+            .header {
+                flex-direction: column; /* Coloca o Instagram em cima do título */
+            }
+
+            .instagram-link {
+                margin-right: 0;
+                margin-bottom: 10px; /* Adiciona espaço abaixo do link */
+            }
+
+            .header h1 {
+                font-size: 3em;
+            }
+            
+            .gallery {
+                padding: 20px;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="https://www.instagram.com/rodesenha" target="_blank" class="instagram-link">@rodesenha</a>
+        <h1>Artes do Ro</h1>
+    </header>
+
+    <main class="gallery">
+        </main>
+
+    <div id="enlarged-view" class="enlarged-view" onclick="hideEnlarged(event)">
+        <span class="close" onclick="hideEnlarged(event)">&times;</span>
+        <img id="enlarged-image" src="" alt="Arte Ampliada">
+    </div>
+
+    <script>
+        const gallery = document.querySelector('.gallery');
+        const totalArtes = 20;
+
+        // Loop para criar os 20 cavaletes dinamicamente
+        for (let i = 1; i <= totalArtes; i++) {
+            const imageName = `arte${i}.jpg`;
+            
+            const easelContainer = document.createElement('div');
+            easelContainer.classList.add('easel-container');
+            
+            const artImage = document.createElement('img');
+            artImage.src = imageName;
+            artImage.alt = `Arte ${i}`;
+            artImage.onclick = () => showEnlarged(imageName);
+            
+            easelContainer.appendChild(artImage);
+            gallery.appendChild(easelContainer);
+        }
+        
+        const enlargedView = document.getElementById('enlarged-view');
+        const enlargedImage = document.getElementById('enlarged-image');
+
+        // Função para mostrar a imagem ampliada com efeito de fade
+        function showEnlarged(imageSrc) {
+            enlargedImage.src = imageSrc;
+            enlargedView.classList.add('show');
+        }
+
+        // Função para esconder a imagem (só fecha se clicar no fundo ou no 'X')
+        function hideEnlarged(event) {
+            if (event.target !== enlargedImage) {
+                enlargedView.classList.remove('show');
+            }
+        }
+    </script>
+
+</body>
+</html>
